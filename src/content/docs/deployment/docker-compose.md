@@ -53,7 +53,7 @@ HF_ENDPOINT=              # 下载慢时取消注释
 
 `docker-compose.yml` 通过 `${变量名}` 读取 `.env` 注入容器，因此**改配置只动 `.env`，编排文件保持原样**。
 
-> [!WARNING] 密钥与 Cookie 不要进 Git
+> 密钥与 Cookie 不要进 Git。
 > `.env` 里含 API Key 和 B 站 Cookie，必须加入 `.gitignore`。仓库里只保留 `.env.example`。
 
 ## 两个必须先解决的环境问题
@@ -82,7 +82,7 @@ restart: unless-stopped
 
 再执行一次 `docker compose up -d`，之后 Docker Desktop 启动时 BiliNote 会自动跟起。
 
-> [!NOTE] LM Studio 例外
+> LM Studio 例外。
 > LM Studio 的 Model Server 没有自启功能，仍需每次手动点 Start Server。
 
 ## 重启后的恢复流程

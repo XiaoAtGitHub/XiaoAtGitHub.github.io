@@ -38,7 +38,7 @@ BiliNote 是一条端到端的视频智能总结链路：**B 站视频获取 →
 本地模型：Qwen3.6-35B-A3B
 量化等级：GGUF Q4_K_M
 加载方式：CPU/GPU 混合，适配 8GB 显存设备
-云端模型：智谱 GLM（可以CCSwitch一键换API）
+云端模型：智谱 GLM（可以CC Switch一键换API）
 语音转写：faster-whisper
 后端：Python / FastAPI
 ```

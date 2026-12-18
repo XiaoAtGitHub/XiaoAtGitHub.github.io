@@ -10,7 +10,7 @@ description: 本地模型与云端 API 的选型和落地过程。
 - [Qwen 本地部署](/ai-models/qwen-local/) —— 显存约束下的模型与量化选型、推理服务搭建
 - [GGUF 量化](/ai-models/gguf/) —— Q4_K_M 这个名字到底是什么意思，为什么选它
 - [LM Studio](/ai-models/lm-studio/) —— 本地推理服务与模型目录管理
-- [云端模型 API](/ai-models/cloud-api/) —— 智谱 GLM 免费 API 接入与 429 限流处理
+- [云端模型 API](/ai-models/cloud-api/) —— 智谱 GLM 免费 API 接入与可能的限流处理
 
 ## 贯穿栏目的一条主线
 
@@ -18,9 +18,6 @@ description: 本地模型与云端 API 的选型和落地过程。
 
 ```text
 8GB 显存 → 本地只能跑量化后的 MoE 模型做轻活
-重 token 任务 → 交给云端免费 API，但有 429 限流
+重 token 任务 → 交给云端免费 API，但可能有限流
 最终 → 本地兜底 + 云端主力，两条路径热切换
 ```
-
-> [!CAUTION] 关于型号与数字
-> 本栏目严格按实践记录还原选型思路。**具体模型型号、版本号与推理速度存在前后不一致的情况**，文中已用提示框标出，投递前请按实际环境核实。

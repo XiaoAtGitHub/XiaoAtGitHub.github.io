@@ -44,5 +44,5 @@ SESSDATA、bili_jct、DedeUserID
 
 获取方式：登录 B 站 → 打开任意视频页 → F12 → 应用程序（Application）→ Cookie → 选中 `www.bilibili.com` → 找到上述三个字段，拼成 `SESSDATA=xxx; bili_jct=xxx; DedeUserID=xxx` 填入。
 
-> Cookie 会过期
+> Cookie 会过期。
 > `SESSDATA` 大约 30 天过期，过期后 BiliNote 会报权限错误，需要重新抓取填写。使用时不要把真实 Cookie 提交进 Git 仓库。

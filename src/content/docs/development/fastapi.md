@@ -9,9 +9,6 @@ description: BiliNote 后端服务的接入方式与 OpenAI 兼容接口配置�
 
 BiliNote 以后端容器（`bili-backend`）提供服务，前端通过它完成视频解析、任务调度和笔记生成。整个后端跑在 Docker Compose 编排的三容器架构里，对外由 Nginx 容器统一暴露端口。
 
-> [!NOTE] 为什么这样写
-> 求职作品集里最忌讳把「部署和对接现成服务」写成「从零开发后端」。这里如实写清楚边界：我做的是配置与集成，不是核心业务代码开发。
-
 ## OpenAI 兼容接口的对接
 
 项目里真正大量接触的，是 **OpenAI 兼容接口**这种对接模式。无论是本地 LM Studio、llama.cpp，还是云端智谱 GLM，都提供 OpenAI 兼容的 API，因此上层配置方式统一：
@@ -34,7 +31,7 @@ OPENAI_API_BASE=http://host.docker.internal:1234/v1
 LLM_MODEL=<实际模型名>
 ```
 
-> [!CAUTION] `host.docker.internal` 是关键
+> `host.docker.internal` 是关键。
 > 容器内的 `localhost` 指向容器自己，访问不到宿主机的 LM Studio。必须用 `host.docker.internal`。这是容器对接宿主机服务最常踩的坑。
 
 ## 配置入口：.env 而非 compose

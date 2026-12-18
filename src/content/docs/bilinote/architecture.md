@@ -54,7 +54,7 @@ BiliNote 以三个容器运行：`bili-frontend`（前端）、`bili-backend`（
 
 **分工原则**：本地模型负责轻量控制任务（如驱动 Codex CLI 做自动化操作），云端 API 负责视频总结这类重 token 任务。
 
-> [!TIP] 容器访问宿主机服务的关键点
+> 容器访问宿主机服务的关键点。
 > BiliNote 跑在 Docker 容器里，容器内的 `localhost` 不是宿主机。要访问宿主机上的 LM Studio，必须用 `host.docker.internal:1234`，而不是 `localhost:1234`。这是最容易踩的坑之一。
 
 ### 工具链层

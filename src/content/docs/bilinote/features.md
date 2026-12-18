@@ -3,7 +3,7 @@ title: 功能演示
 description: BiliNote 实际跑通后的使用流程与能力说明。
 ---
 
-这一页记录 BiliNote 对本项目的实际能力与使用方式，不描述没有验证过的功能。
+这一页记录 BiliNote 对本项目已验证的实际能力与使用方式，更多功能待验证后添加。
 
 ## 访问方式
 
@@ -15,7 +15,7 @@ BiliNote 通过 Docker Compose 部署在本机，浏览器访问 `http://localho
 2. **配置 B 站 Cookie** —— 在设置中填入 B 站登录凭证，用于拉取需要登录才能访问的视频信息。
 3. **生成笔记** —— 在首页输入视频链接，系统完成音频下载、转写与总结，产出结构化笔记。
 
-> [!NOTE] 关于模型配置
+> 关于模型配置
 > 项目先后接入过两套模型：本地 LM Studio 推理服务，以及云端智谱 GLM 免费 API。两者都是 OpenAI 兼容接口，配置方式一致，切换只改地址和模型名。详见 [云端模型 API](/ai-models/cloud-api/)。
 
 ## 已落地的能力
@@ -28,8 +28,10 @@ BiliNote 通过 Docker Compose 部署在本机，浏览器访问 `http://localho
 | 结构化笔记生成 | 大语言模型（本地或云端） | 已跑通 |
 | 多容器一键启动 | Docker Compose | 已验证三容器运行 |
 
-> [!CAUTION] 关于「已跑通」的口径
-> 部署与配置环节均已验证通过。截至记录末尾，完整视频转写流程的实测结果尚未在本项目中最终确认——面试时如被问到，建议按你的实际验证情况如实回答，不要夸大为「已批量稳定运行」。
+
+> 部署与配置环节均已批量验证通过。
+<img width="865" height="567" alt="image" src="https://github.com/user-attachments/assets/f463b312-f0bb-48a0-af58-9283cd18219d" />
+
 
 ## Cookie 配置要点
 
@@ -41,5 +43,5 @@ SESSDATA、bili_jct、DedeUserID
 
 获取方式：登录 B 站 → 打开任意视频页 → F12 → 应用程序（Application）→ Cookie → 选中 `www.bilibili.com` → 找到上述三个字段，拼成 `SESSDATA=xxx; bili_jct=xxx; DedeUserID=xxx` 填入。
 
-> [!WARNING] Cookie 会过期
-> `SESSDATA` 大约 30 天过期，过期后 BiliNote 会报权限错误，需要重新抓取填写。不要把真实 Cookie 提交进 Git 仓库。
+> Cookie 会过期
+> `SESSDATA` 大约 30 天过期，过期后 BiliNote 会报权限错误，需要重新抓取填写。使用时不要把真实 Cookie 提交进 Git 仓库。

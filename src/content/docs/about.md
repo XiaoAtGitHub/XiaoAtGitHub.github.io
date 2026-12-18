@@ -30,4 +30,4 @@ description: 于骁的技术背景与联系方式。
 
 谢谢你的耐心观看，祝你天天好心情
 
-本站由 GitHub Pages 托管，源码公开在 [XiaoAtGitHub.github.io](https://github.com/XiaoAtGitHub/XiaoAtGitHub.github.io)。文章页右上角的「编辑此页」可直接跳到 GitHub 修改。
+本站由 GitHub Pages 托管，源码公开在 [XiaoAtGitHub.github.io](https://github.com/XiaoAtGitHub/XiaoAtGitHub.github.io)。

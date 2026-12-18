@@ -1,0 +1,72 @@
+---
+title: BiliNote 开发手记
+description: AI 应用开发工程师求职作品集，记录 BiliNote 本地化部署、模型选型与工程化实践的完整过程。
+template: splash
+hero:
+  tagline: 一台 4060 笔记本上的视频智能总结系统：从模型量化选型，到混合推理架构，再到容器化落地。
+  actions:
+    - text: 查看 BiliNote 项目
+      link: /bilinote/
+      icon: right-arrow
+      variant: primary
+    - text: 浏览技术文章
+      link: /development/
+      icon: open-book
+      variant: minimal
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+你好，我是 **于骁**，一名 AI 应用开发工程师（东北大学人工智能本科，曾任职华为软件开发工程师）。这个站点是我的求职作品集，记录我在一台 **RTX 4060 Laptop（8GB 显存）+ 32GB 内存**的 Windows 机器上，完成 **BiliNote** —— 一套 B 站视频智能总结系统 —— 的本地化部署、调优与工程化落地的全过程。
+
+> [!NOTE] 这个项目的真实定位
+> BiliNote 是 GitHub 上的开源项目，我的工作不是从零编写它的核心代码，而是**围绕真实硬件约束完成选型、部署、集成、调优与排障**：把开源项目跑通，并设计一套「本地轻量模型 + 云端免费 API」的混合推理方案。这些内容是本站记录的重点。
+
+## 技术方向
+
+- **大模型应用开发** —— 本地模型部署、GGUF 量化选型、推理服务
+- **混合推理架构** —— 本地模型做控制、云端 API 做重 token 任务
+- **多媒体处理** —— faster-whisper 语音转写、FFmpeg 音视频处理
+- **工程化** —— Docker Compose 多容器编排、Nginx、AI 编程工作流
+
+## 从项目开始
+
+<CardGrid>
+  <LinkCard
+    title="BiliNote 项目"
+    description="项目概览、功能演示、系统架构与技术栈"
+    href="/bilinote/"
+  />
+  <LinkCard
+    title="AI 模型实践"
+    description="本地模型部署、GGUF 量化、LM Studio、云端 API"
+    href="/ai-models/"
+  />
+  <LinkCard
+    title="开发实战"
+    description="语音转写、FFmpeg 与 AI 编程工作流"
+    href="/development/"
+  />
+  <LinkCard
+    title="踩坑记录"
+    description="真实遇到的问题、原因分析与解决方案"
+    href="/troubleshooting/"
+  />
+  <LinkCard
+    title="工程化部署"
+    description="Docker Compose、Nginx 与上下文持久化"
+    href="/deployment/"
+  />
+  <LinkCard
+    title="关于我"
+    description="技术背景、GitHub 与联系方式"
+    href="/about/"
+  />
+</CardGrid>
+
+## 站点说明
+
+这里的内容来自一次完整的真实实践：从最初的硬件评估与技术栈论证，到模型下载、量化选择、本地推理服务搭建，再到容器编排、云端 API 接入与限流处理，最后是让 AI 助手能跨会话延续工作的上下文管理。
+
+> [!CAUTION] 投递前请核实
+> 实践记录中的**具体模型型号、版本号与性能数字**来自当时的问答记录，部分表述可能不准确。发布给面试官前，请按你本机实际加载的模型和实测数据核对一遍；名单见 [关于我](/about/) 末尾的核实清单。

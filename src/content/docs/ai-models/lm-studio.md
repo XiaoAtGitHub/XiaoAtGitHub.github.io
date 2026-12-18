@@ -27,8 +27,7 @@ modelscope download --model <发布者>/<模型>-GGUF --include "*Q4_K_M*"
 
 下载完成后，把 `.gguf` 文件所在目录加入 LM Studio 的 Model Directories，模型就会出现在 My Models 里。
 
-> [!TIP] 一份文件两处用
-> LM Studio 加载的同一个 `.gguf` 文件，llama.cpp 也能直接用 `llama-server -m "路径"` 指向它。所以模型只下一份，两个工具复用。
+> 一份 `.gguf` 文件两处用。LM Studio 加载的同一个 `.gguf` 文件，llama.cpp 也能直接用 `llama-server -m "路径"` 指向它。所以模型只下一份，两个工具复用。
 
 ## 推理服务的关键参数
 
@@ -47,7 +46,7 @@ MoE 权重强制放到 CPU 的层数 → 最关键，缓解显存不足
 - **LM Studio**：图形界面点 Start Server，确认监听 `localhost:1234`
 - **llama.cpp**：命令行启动 `llama-server.exe`，默认监听 `8080`，Codex 直连会报 404，需要 CC Switch 做协议转换
 
-> [!NOTE] 服务不会开机自启
+> 服务不会开机自启。
 > LM Studio 的 Model Server 需要每次手动点启动；它没有自动启动功能。BiliNote 容器则可以通过 Compose 的 `restart: unless-stopped` 实现自启。详见 [上下文持久化](/deployment/task-persistence/) 中的重启流程。
 
 ## 与上层应用的配合
@@ -55,5 +54,5 @@ MoE 权重强制放到 CPU 的层数 → 最关键，缓解显存不足
 - **BiliNote** 在容器里，通过 `host.docker.internal:1234/v1` 访问 LM Studio（不能用 localhost）
 - **Codex CLI** 在宿主机，直接连 `localhost:1234`，配置 `model_provider = "lmstudio"`
 
-> [!CAUTION] 配置坑
+> 配置坑。
 > Codex 的 `config.toml` 里 `lmstudio` 是内置保留 ID，**不要**手动添加 `[model_providers.lmstudio]` 区块，否则会报错。只在文件顶部改全局的几行即可。详见 [踩坑记录](/troubleshooting/issues/)。

@@ -35,13 +35,10 @@ BiliNote 是一条端到端的视频智能总结链路：**B 站视频获取 →
 以下按实践记录（1.docx）填写：
 
 ```text
-本地模型：Qwen3.6-35B-A3B（型号待核实）
+本地模型：Qwen3.6-35B-A3B
 量化等级：GGUF Q4_K_M
 加载方式：CPU/GPU 混合，适配 8GB 显存设备
-云端模型：智谱 GLM（OpenAI 兼容接口，具体 flash 版本待核实）
+云端模型：智谱 GLM（可以CCSwitch一键换API）
 语音转写：faster-whisper
 后端：Python / FastAPI
 ```
-
-> [!CAUTION] 型号与数字待核实
-> 上述型号与推理速度来自实践记录，部分表述前后不一致（如速度出现过「约 28-32 tokens/s」与「120-136 tokens/s」两种说法），部分型号名在公开资料中无法确认。面试前请按你的实际环境核实后再对外展示。

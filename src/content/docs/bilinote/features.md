@@ -32,6 +32,7 @@ BiliNote 通过 Docker Compose 部署在本机，浏览器访问 `http://localho
 > 部署与配置环节均已批量验证通过。
 <img width="865" height="567" alt="image" src="https://github.com/user-attachments/assets/f463b312-f0bb-48a0-af58-9283cd18219d" />
 
+<img width="1640" height="1488" alt="image" src="https://github.com/user-attachments/assets/432940d4-2093-4fd8-a764-080d54cade84" />
 
 ## Cookie 配置要点
 

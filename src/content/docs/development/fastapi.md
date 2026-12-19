@@ -7,7 +7,7 @@ description: BiliNote 后端服务的接入方式与 OpenAI 兼容接口配置�
 
 ## 后端服务的角色
 
-BiliNote 以后端容器（`bili-backend`）提供服务，前端通过它完成视频解析、任务调度和笔记生成。整个后端跑在 Docker Compose 编排的三容器架构里，对外由 Nginx 容器统一暴露端口。
+BiliNote 以后端容器（`bilinote-backend`）提供服务，前端通过它完成视频解析、任务调度和笔记生成。整个后端跑在 Docker Compose 编排的三容器架构里，对外由 Nginx 容器统一暴露端口。
 
 ## OpenAI 兼容接口的对接
 
@@ -23,32 +23,35 @@ Model     →  模型名
 
 ### 本地服务的特殊性
 
-本地 LM Studio 的 Model Server 默认不校验 API Key，所以 Key 填任意非空值（如 `whatever`）即可通过。在容器里访问宿主机的服务要用特殊域名：
+本地 LM Studio 的 Model Server 默认不校验 API Key，所以 Key 填任意非空值（如 `whatever`）即可通过。这几项是在 BiliNote 界面的「设置 → AI 模型配置」里填写的：
 
-```env
-OPENAI_API_KEY=whatever
-OPENAI_API_BASE=http://host.docker.internal:1234/v1
-LLM_MODEL=<实际模型名>
+```text
+Base URL  →  http://host.docker.internal:1234/v1
+API Key   →  whatever
+Model     →  <实际模型名>
 ```
 
 > `host.docker.internal` 是关键。
 > 容器内的 `localhost` 指向容器自己，访问不到宿主机的 LM Studio。必须用 `host.docker.internal`。这是容器对接宿主机服务最常踩的坑。
 
-## 配置入口：.env 而非 compose
+## 配置入口：界面与 .env 各管一块
 
-BiliNote 的配置通过 `.env` 文件管理。`docker-compose.yml` 里用 `${变量名}` 读取同目录的 `.env` 并注入容器：
+这里要分清两类配置，它们不在同一个地方：
+
+- **模型配置**（地址 / Key / 模型名）→ 在 BiliNote 界面的「设置 → AI 模型配置」里填写，应用保存后生效。源码的 `.env.example` 并没有 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL` 这些行。
+- **容器级配置**（端口 / 路径 / 转写器）→ 通过 `.env` 文件管理。`docker-compose.yml` 用 `${变量名}` 读取同目录的 `.env` 并注入容器：
 
 ```yaml
 environment:
-  OPENAI_API_KEY: ${OPENAI_API_KEY}
-  OPENAI_API_BASE: ${OPENAI_API_BASE}
+  - BACKEND_PORT=${BACKEND_PORT}
+  - BACKEND_HOST=${BACKEND_HOST}
 ```
 
-所以**只需要改 `.env`，`docker-compose.yml` 保持原样**。理解「配置入口」和「自动读取器」的分工，是容器化配置管理的基本功。
+理解「什么配置归界面、什么配置归 `.env`」，是读懂这个项目配置结构的关键。
 
 ## 工程要点
 
 - 分清「开发应用」与「部署/对接应用」，如实描述各自做了什么
 - OpenAI 兼容接口大幅降低了模型切换成本
 - 容器与宿主机通信要用 `host.docker.internal`
-- 环境变量集中在 `.env`，不写死在编排文件里
+- 容器级配置集中在 `.env`，模型配置走应用界面，两者不要混为一谈

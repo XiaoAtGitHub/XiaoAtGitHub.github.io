@@ -62,6 +62,7 @@ export default defineConfig({
           label: '踩坑记录',
           items: [
             { label: '本栏目说明', link: '/troubleshooting/' },
+            { label: '重新走一遍：新旧结论对照', link: '/troubleshooting/retest-audit/' },
             { label: '问题清单', link: '/troubleshooting/issues/' },
           ],
         },
@@ -69,6 +70,7 @@ export default defineConfig({
           label: '工程化部署',
           items: [
             { label: '本栏目说明', link: '/deployment/' },
+            { label: '完整部署实录', link: '/deployment/full-walkthrough/' },
             { label: 'Docker Compose', link: '/deployment/docker-compose/' },
             { label: 'Nginx', link: '/deployment/nginx/' },
             { label: '任务持久化', link: '/deployment/task-persistence/' },

@@ -3,7 +3,7 @@ title: Nginx
 description: BiliNote 网关容器的端口映射与反向代理角色。
 ---
 
-在这个项目里，Nginx 以容器形式（`bili-nginx`）承担网关角色，是整套服务对外的唯一入口。
+在这个项目里，Nginx 以容器形式（`bilinote-nginx`）承担网关角色，是整套服务对外的唯一入口。
 
 ## 作用
 
@@ -12,7 +12,7 @@ description: BiliNote 网关容器的端口映射与反向代理角色。
 - **统一入口**：外部只需记住一个地址，不用关心内部有几个服务
 
 ```text
-浏览器 → localhost:3015 → bili-nginx(:80) → 前端 / 后端容器
+浏览器 → localhost:3015 → bilinote-nginx(:80) → 前端 / 后端容器
 ```
 
 ## 端口映射的理解
@@ -38,5 +38,5 @@ Nginx 容器和前端、后端容器在同一个 Docker 网络里，可以通过
 查看日志：
 
 ```bash
-docker compose logs -f bili-nginx
+docker compose logs -f bilinote-nginx
 ```

@@ -1,6 +1,6 @@
 ---
 title: 上下文持久化
-description: 用 AGENTS.md 与 project-context.md 让 AI 助手跨会话延续工作。
+description: 用 AGENTS.md、project-context.md 与 codex-worklog.md 三层文件让 AI 助手跨会话延续工作。
 ---
 
 这个项目里有一个容易被忽略、但很有价值的问题：**AI 助手的对话记忆是会话级的，重启就没了**。这一页记录如何把「上下文」这种状态从会话里拿出来，落到可靠的文件里。
@@ -13,7 +13,9 @@ description: 用 AGENTS.md 与 project-context.md 让 AI 助手跨会话延续�
 
 > 这和软件里的状态持久化是同一类问题：易失的东西要落到稳定存储上。区别在于这里要持久化的是「人和 AI 之间的协作上下文」。
 
-## 两层文件方案
+## 三层文件方案
+
+> 最早是两层（AGENTS.md + project-context.md）。实测中发现「当前事实」和「逐轮流水账」混在一个文件里会互相淹没，于是拆出第三层 `codex-worklog.md` 专记日志。以本次实践为基准，现在是三层。详见 [重新走一遍：新旧结论对照](/troubleshooting/retest-audit/)。
 
 ### AGENTS.md —— 长期规则
 
@@ -35,23 +37,27 @@ description: 用 AGENTS.md 与 project-context.md 让 AI 助手跨会话延续�
 - 任务完成后说明：改了什么、验证结果、是否更新记录
 ```
 
-### project-context.md —— 进度记录
+### project-context.md —— 当前事实
 
-无大小限制，持续追加。记录内容按项目分段：
+无大小限制，只保留**当前状态和结论**，按项目分段：
 
 ```text
 环境信息 → 已完成 → 待解决 → 决策记录
 ```
 
-每次完成一个有意义的操作，就追加一条：**做了什么、为什么做、遇到什么问题、怎么解决、下一步是什么**。
+新事实到了就更新对应段落，历史不删除。它回答的是「现在是什么状态」，不是「发生过什么」。
+
+### codex-worklog.md —— 逐轮日志
+
+逐轮记录对话和操作：时间、用户消息、回复摘要、文件操作、执行命令、验证结果、未完成事项、需要确认的问题。**只追加不覆盖，敏感信息脱敏**。它回答的是「这一轮做了什么」。
 
 ## 工作流
 
 ```text
 重启后：
-「读取 project-context.md，继续之前的工作」
+「读取 AGENTS.md、project-context.md、codex-worklog.md，继续之前的工作」
         ↓
-AI 自动读 AGENTS.md（规则）+ project-context.md（进度）
+AI 自动读 AGENTS.md（规则）+ project-context.md（当前事实）+ codex-worklog.md（历史操作）
         ↓
 快速接上，不用从头解释
 ```
@@ -64,10 +70,13 @@ AI 自动读 AGENTS.md（规则）+ project-context.md（进度）
 | --- | --- |
 | 每次重新口头交代 | 效率低、易遗漏、不可靠 |
 | 依赖 AI 对话记忆 | 重启即丢失 |
-| AGENTS.md + project-context.md | 规则与进度分层、可恢复、可持续追加 |
+| AGENTS.md + project-context.md（两层） | 可用，但事实与流水账混在一起 |
+| AGENTS.md + project-context.md + codex-worklog.md（三层） | 规则、当前事实、历史操作分离，可恢复、可追溯 |
 
 ## 注意事项
 
 - AGENTS.md 有 32KB 上限，只放长期规则，不要把一次性任务写进去
+- `project-context.md` 只写结论，`codex-worklog.md` 只记流水账——职责分开，别混
 - 历史记录只追加不删除，保证可追溯
 - 密钥字段列入禁区，防止 AI 误改
+- 给 AI 的禁区要具体：实测中曾发生 AI 为读 Cookie 而操作浏览器配置、导致登录态丢失的事故，因此明确禁止「操作浏览器配置文件／读取浏览器 Cookie」。详见 [重新走一遍：新旧结论对照](/troubleshooting/retest-audit/)

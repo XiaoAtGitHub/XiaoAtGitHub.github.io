@@ -7,6 +7,7 @@ description: 真实部署与配置过程中遇到的问题、原因与解决方�
 
 ## 已记录的问题
 
+- [重新走一遍：新旧结论对照](/troubleshooting/retest-audit/) —— 完整复测复盘，逐条解剖旧版结论的错误、纰漏与过时之处
 - [问题清单](/troubleshooting/issues/) —— 按类别汇总的问题与解法
 
 ## 问题分布

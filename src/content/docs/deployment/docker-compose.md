@@ -28,33 +28,36 @@ docker compose logs -f       # 出问题时看日志
 ## 三容器结构
 
 ```text
-bili-frontend  前端
-bili-backend   后端（含 faster-whisper、FFmpeg）
-bili-nginx     网关（宿主机 3015 → 容器 80）
+bilinote-frontend  前端
+bilinote-backend   后端（含 faster-whisper、FFmpeg）
+bilinote-nginx     网关（宿主机 3015 → 容器 80）
 ```
 
 三个容器由 Compose 统一编排，对外只暴露 Nginx 的端口。
 
 ## 配置管理：.env 是入口
 
-`.env` 由 `.env.example` 复制而来，集中管理所有可变配置：
+`.env` 由 `.env.example` 复制而来，管理的是**容器与运行时配置**——端口、路径、转写器类型等：
 
 ```env
-# 模型接口（本地或云端）
-OPENAI_API_KEY=whatever
-OPENAI_API_BASE=http://host.docker.internal:1234/v1
-LLM_MODEL=<实际模型名>
+# 端口（源码 .env.example）
+BACKEND_PORT=8000
+FRONTEND_PORT=3015
+APP_PORT=3015
 
-# 语音转写
-WHISPER_MODEL_SIZE=tiny
+# 语音转写（源码 .env.example）
+TRANSCRIBER_TYPE=fast-whisper
+WHISPER_MODEL_SIZE=base   # 默认值；显存紧张可降为 tiny
 FFMPEG_BIN_PATH=          # 留空，镜像内置
-HF_ENDPOINT=              # 下载慢时取消注释
 ```
 
-`docker-compose.yml` 通过 `${变量名}` 读取 `.env` 注入容器，因此**改配置只动 `.env`，编排文件保持原样**。
+`docker-compose.yml` 通过 `${变量名}` 读取 `.env` 注入容器，因此**改这类配置只动 `.env`，编排文件保持原样**。
+
+> 模型配置不在 .env 里。
+> 源码的 `.env.example` 并不包含 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL`。本地或云端大模型的地址、Key、模型名，是在 BiliNote 界面的「设置 → AI 模型配置」里填写并保存的（见 [功能演示](/bilinote/features/)）。`.env` 只负责端口、路径、转写器这类容器级配置。
 
 > 密钥与 Cookie 不要进 Git。
-> `.env` 里含 API Key 和 B 站 Cookie，必须加入 `.gitignore`。仓库里只保留 `.env.example`。
+> 界面里填的 API Key、B 站 Cookie 会落库，注意不要把它们写进 `.env` 或提交到 Git。仓库里只保留 `.env.example`。
 
 ## 两个必须先解决的环境问题
 

@@ -16,10 +16,10 @@ description: 混合推理架构、容器编排与上下文持久化的整体设�
        视频总结链路            轻量控制链路
                 │                  │
 ┌───────────────▼───────┐  ┌───────▼──────────────┐
-│  Docker Compose       │  │  Codex CLI (--oss)   │
-│  ├─ bili-frontend     │  │  ↑ 通过 CC Switch    │
-│  ├─ bili-backend      │  │     切换模型来源      │
-│  └─ bili-nginx        │  └───────┬──────────────┘
+│  Docker Compose          │  │  Codex CLI (--oss)   │
+│  ├─ bilinote-frontend    │  │  ↑ 通过 CC Switch    │
+│  ├─ bilinote-backend     │  │     切换模型来源      │
+│  └─ bilinote-nginx       │  └───────┬──────────────┘
 │  (Nginx 映射 3015→80) │          │
 └───────────────┬───────┘          │
                 │                  │
@@ -39,11 +39,11 @@ description: 混合推理架构、容器编排与上下文持久化的整体设�
 
 ### 应用层
 
-BiliNote 以三个容器运行：`bili-frontend`（前端）、`bili-backend`（后端）、`bili-nginx`（网关）。Nginx 把宿主机的 3015 端口映射到容器 80 端口，是对外唯一入口。
+BiliNote 以三个容器运行（名称与官方 `docker-compose.yml` 一致）：`bilinote-frontend`（前端）、`bilinote-backend`（后端）、`bilinote-nginx`（网关）。Nginx 把宿主机的 3015 端口映射到容器 80 端口，是对外唯一入口。
 
 ### 处理层
 
-音频处理由 faster-whisper 承担，FFmpeg 已内置在镜像中（因此 `.env` 里的 `FFMPEG_BIN_PATH` 留空即可）。Whisper 模型默认用 `tiny`，识别效果不够时可改为 `base`。
+音频处理由 faster-whisper 承担，FFmpeg 已内置在镜像中（因此 `.env` 里的 `FFMPEG_BIN_PATH` 留空即可）。Whisper 模型源码默认用 `base`，显存紧张时可降为 `tiny`。
 
 ### 模型层
 

@@ -7,39 +7,9 @@ description: 混合推理架构、容器编排与上下文持久化的整体设�
 
 ## 整体架构
 
-```text
-入口
-  浏览器 localhost:3015          手动提交视频链接
-  scripts/bili_watchlater.py     批量读「稍后再看」列表
-  终端 Codex CLI                 驱动脚本做自动化
+图中每一步都从终端的 Codex CLI 这一个入口出发，顺着箭头往下走。颜色用来区分不同环节；「有平台字幕 / 无平台字幕」处会分出两条路径，最后回到日志闭环。
 
-链路一：视频总结（BiliNote，Docker Compose 三容器）
-  浏览器 ─→ nginx 网关（3015→80，唯一对外入口；只转发 /api/、/static/）
-            ├─→ frontend  静态前端（expose 80，不直接对外）
-            └─→ backend   后端核心（挂载 ./backend，mem_limit 4g）
-                 ① 取视频信息：读 downloader.json 里的完整 Cookie → B站接口
-                 ② 抓字幕：优先用平台官方 AI 字幕，有字幕就跳过转写
-                 ③ 转写：无字幕才走 faster-whisper + FFmpeg（镜像内置）
-                 ④ 总结：把文字交给云端大模型 API，产出结构化笔记
-  产物：过程文件在 backend/note_results/，正式 Markdown 存到 notes/（按日期+标题命名）
-
-链路二：轻量控制（Codex CLI）
-  终端 ─→ Codex CLI ─→ 驱动脚本做批量处理与自动化部署
-          ├─ 模型源：经 CC Switch 切换
-          └─ 上下文：AGENTS.md（长期规则）
-                     project-context.md（当前事实）
-                     codex-worklog.md（逐轮日志）
-
-模型层（两条路径，互不干扰）
-  本地：LM Studio :1234 / llama.cpp :8080 —— 轻量控制、离线兜底
-        （容器访问宿主机要用 host.docker.internal:1234，不是 localhost）
-  云端：云端大模型 API（OpenAI 兼容接口）—— 视频总结主力
-
-配置各管各的
-  BiliNote  → Web 设置里填供应商、Key、Base URL、模型名
-  Codex CLI → ~/.codex/config.toml 里配自己的模型源
-  两者相互独立，改一边不影响另一边
-```
+![系统架构流程图：从 Codex CLI 入口，经准备、批处理脚本、容器网关、字幕/转写分支、云端总结，到笔记产物，再回写日志闭环的完整链路](/architecture-flow.svg)
 
 ## 分层说明
 

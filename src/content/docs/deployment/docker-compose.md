@@ -57,7 +57,7 @@ FFMPEG_BIN_PATH=          # 留空，镜像内置
 > 源码的 `.env.example` 并不包含 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL`。本地或云端大模型的地址、Key、模型名，是在 BiliNote 界面的「设置 → AI 模型配置」里填写并保存的（见 [功能演示](/bilinote/features/)）。`.env` 只负责端口、路径、转写器这类容器级配置。
 
 > 密钥与 Cookie 不要进 Git。
-> 界面里填的 API Key、B 站 Cookie 会落库，注意不要把它们写进 `.env` 或提交到 Git。仓库里只保留 `.env.example`。
+> 界面里填的 API Key、B 站 Cookie 存在应用自己的数据库里，不写进 `.env`。仓库里只提交 `.env.example` 模板，真实凭据不要写进任何会被跟踪的文件。
 
 ## 两个必须先解决的环境问题
 

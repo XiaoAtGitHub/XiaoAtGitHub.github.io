@@ -11,16 +11,16 @@ description: 用 Codex CLI、CC Switch 与上下文文件构建可延续的 AI �
 Codex CLI（能操作终端的 AI 编程助手）
    ↑ 通过 CC Switch 切换模型来源
    ├── 本地模型（LM Studio :1234 / llama.cpp :8080）
-   └── 云端模型（智谱 GLM 等免费 API）
+   └── 云端模型（云端大模型 API）
 
 AGENTS.md          → 长期规则（每次启动自动读取）
 project-context.md → 当前事实（持续更新，只写结论）
 codex-worklog.md   → 逐轮日志（对话、命令、结果，只追加）
 ```
 
-> 三层是实测演进的结果。最早只有前两层，后来发现「当前事实」和「逐轮流水账」混在一个文件里会互相淹没，于是拆出 `codex-worklog.md` 专门记日志，`project-context.md` 只保留当前状态。详见 [上下文持久化](/deployment/task-persistence/)。
+> 分三层是因为「当前事实」和「逐轮流水账」混在一个文件里会互相淹没，于是拆出 `codex-worklog.md` 专门记日志，`project-context.md` 只保留当前状态。详见 [上下文持久化](/deployment/task-persistence/)。
 
-## 为什么选能操作终端的 AI
+## 选用能操作终端的 AI
 
 最初的需求是「让 AI 自己读 README、装依赖、把项目跑起来」。这属于**能直接操作终端的 AI 编程助手**，而不是普通聊天 AI。区别在于：你告诉它「帮我部署这个项目」，它会自己去读文档、判断缺什么环境、执行安装、遇到报错自己排查。
 
@@ -36,7 +36,7 @@ CC Switch 的作用是统一管理多个 API 供应商配置，并支持一键�
 
 - 把本地模型和云端免费 API 都配置成供应商条目
 - Codex 通过它转发请求，实现本地/云端灵活切换
-- 某个源限流时（如 429），切到备用源
+- 某个源不可用或额度耗尽时，切到备用源
 
 > 本地模型和云端 API 相互独立。
 > Codex CLI 的模型配置在 `~/.codex/config.toml`，BiliNote 的模型配置在它自己的 Docker 环境里。两者各走各的，可以一边本地、一边云端。
@@ -70,6 +70,6 @@ CC Switch 的作用是统一管理多个 API 供应商配置，并支持一键�
 
 ## 配置切换的坑
 
-- Codex 的 `config.toml` 里 `lmstudio` 是内置保留 ID，**不要**手动加 `[model_providers.lmstudio]` 区块，会报错
+- Codex 的 `config.toml` 里 `lmstudio` 是内置保留 ID，不要手动加 `[model_providers.lmstudio]` 区块，详见 [踩坑记录](/troubleshooting/issues/)
 - 切回云端时，把本地配置那几行注释掉、重新走 CC Switch 启动即可，两套配置可共存
 - 有遇到过 `config.toml` 被自动还原的情况，属于环境工具行为，需要留意配置的真实生效状态

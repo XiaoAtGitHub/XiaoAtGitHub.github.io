@@ -10,14 +10,13 @@ description: 于骁的技术背景与联系方式。
 
 - **目标岗位**：AI FDE / AI 应用开发工程师
 - **核心能力**：把大模型能力落到真实业务流程里——从模型调研选型、本地与云端部署，到 API 集成、端到端链路打通，再到容器化交付与稳定性治理
-- **建议优先阅读**：[BiliNote 系统架构](/bilinote/architecture/)、[混合推理与云端 API](/ai-models/cloud-api/)、[踩坑记录](/troubleshooting/issues/)
 
 ## 技术背景
 
 | 方向 | 掌握内容 |
 | --- | --- |
 | 编程语言 | Python、C++、Java |
-| 大模型应用 | Qwen、GLM、LLM API、Prompt 工程、模型量化、本地模型部署、OpenAI 兼容接口 |
+| 大模型应用 | Qwen、云端大模型 API、Prompt 工程、模型量化、本地模型部署、OpenAI 兼容接口 |
 | 后端与部署 | FastAPI、Docker、Docker Compose、Nginx、Linux |
 | AI 工程工具 | LM Studio、faster-whisper、Codex CLI |
 | 软件工程 | Android Framework、GoogleTest、Java LLT、Monkey、Logcat、静态代码检查、自动化测试 |

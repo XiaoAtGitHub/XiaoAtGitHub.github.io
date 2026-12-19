@@ -11,7 +11,7 @@ BiliNote 以后端容器（`bilinote-backend`）提供服务，前端通过它�
 
 ## OpenAI 兼容接口的对接
 
-项目里真正大量接触的，是 **OpenAI 兼容接口**这种对接模式。无论是本地 LM Studio、llama.cpp，还是云端智谱 GLM，都提供 OpenAI 兼容的 API，因此上层配置方式统一：
+项目里真正大量接触的，是 **OpenAI 兼容接口**这种对接模式。无论是本地 LM Studio、llama.cpp，还是云端大模型 API，都提供 OpenAI 兼容的接口，因此上层配置方式统一：
 
 ```text
 Base URL  →  模型服务地址

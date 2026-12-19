@@ -51,8 +51,8 @@ MoE 权重强制放到 CPU 的层数 → 最关键，缓解显存不足
 
 ## 与上层应用的配合
 
-- **BiliNote** 在容器里，通过 `host.docker.internal:1234/v1` 访问 LM Studio（不能用 localhost）
+- **BiliNote** 在容器里，通过 `host.docker.internal:1234/v1` 访问 LM Studio（容器内的 `localhost` 指向自己，访问不到宿主机，详见 [后端服务与接口](/development/fastapi/)）
 - **Codex CLI** 在宿主机，直接连 `localhost:1234`，配置 `model_provider = "lmstudio"`
 
 > 配置坑。
-> Codex 的 `config.toml` 里 `lmstudio` 是内置保留 ID，**不要**手动添加 `[model_providers.lmstudio]` 区块，否则会报错。只在文件顶部改全局的几行即可。详见 [踩坑记录](/troubleshooting/issues/)。
+> Codex 的 `config.toml` 里 `lmstudio` 是内置保留 ID，不要手动加 `[model_providers.lmstudio]` 区块，详见 [踩坑记录](/troubleshooting/issues/)。

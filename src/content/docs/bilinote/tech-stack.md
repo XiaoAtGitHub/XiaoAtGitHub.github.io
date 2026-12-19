@@ -14,8 +14,8 @@ BiliNote 是一条端到端的视频智能总结链路：**B 站视频获取 →
 | 音频处理 | FFmpeg | 从视频中抽取音频，供语音转写使用 |
 | 语音转写 | faster-whisper | 音频转文字 |
 | 本地推理 | LM Studio + Qwen 系列模型 | 加载 GGUF（Q4_K_M 量化）模型，通过 CPU/GPU 混合加载适配 8GB 显存设备 |
-| 云端模型 | 智谱 GLM | 承担视频总结等任务，通过 OpenAI 兼容接口接入 |
-| 服务切换 | 模型配置 + 备用模型 | 按任务需求与硬件条件切换本地/云端服务，针对 API 429 限流配置备用模型 |
+| 云端模型 | 云端大模型 API | 承担视频总结等任务，通过 OpenAI 兼容接口接入 |
+| 服务切换 | 模型配置 + 备用渠道 | 按任务需求与硬件条件切换本地/云端服务，保证链路可用 |
 | 容器编排 | Docker + Docker Compose | 部署 Backend、Frontend、Nginx 三个容器 |
 | 网关 | Nginx | 容器服务转发 |
 | 任务持久化 | 按 `task_id` 存储 | 保存任务状态、转写数据及 Markdown 摘要 |
@@ -26,19 +26,15 @@ BiliNote 是一条端到端的视频智能总结链路：**B 站视频获取 →
 这条链路的选型围绕两个现实约束展开：**本地硬件（8GB 显存）** 与 **任务性质差异**。
 
 - **模型量化选 Q4_K_M**：在显存占用与模型能力之间取得平衡，使大模型能在 8GB 显存设备上以 CPU/GPU 混合方式加载运行 → [GGUF 量化](/ai-models/gguf/)
-- **本地 + 云端混合**：本地模型负责轻量任务，云端 GLM 承担重 token 的视频总结；两者都走 OpenAI 兼容接口，切换成本低 → [云端模型 API](/ai-models/cloud-api/)
-- **限流兜底**：云端 API 出现 429 限流时配置备用模型，保证链路可用 → [踩坑记录](/troubleshooting/issues/)
+- **本地 + 云端混合**：本地模型负责轻量任务，云端 API 承担重 token 的视频总结；两者都走 OpenAI 兼容接口，切换成本低 → [云端模型 API](/ai-models/cloud-api/)
 - **容器化交付**：三容器编排让部署可复现，`task_id` 持久化让任务可追踪 → [Docker Compose](/deployment/docker-compose/)、[任务持久化](/deployment/task-persistence/)
 
 ## 模型与版本
 
-以下按实践记录（1.docx）填写：
-
 ```text
-本地模型：Qwen3.6-35B-A3B
-量化等级：GGUF Q4_K_M
+本地模型：MoE 架构，Q4_K_M 量化
 加载方式：CPU/GPU 混合，适配 8GB 显存设备
-云端模型：智谱 GLM（可以CC Switch一键换API）
+云端模型：云端大模型 API，可随时切换渠道
 语音转写：faster-whisper
 后端：Python / FastAPI
 ```

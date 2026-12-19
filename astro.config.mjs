@@ -62,7 +62,6 @@ export default defineConfig({
           label: '踩坑记录',
           items: [
             { label: '本栏目说明', link: '/troubleshooting/' },
-            { label: '重新走一遍：新旧结论对照', link: '/troubleshooting/retest-audit/' },
             { label: '问题清单', link: '/troubleshooting/issues/' },
           ],
         },

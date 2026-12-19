@@ -5,7 +5,7 @@ description: 语音转写环节的实现、模型选择与相关配置。
 
 语音转写是 BiliNote 链路里的关键一步：把下载到的音频变成文字，再交给大模型总结。这一环节用的是 faster-whisper。
 
-## 为什么是 faster-whisper
+## 选型：faster-whisper
 
 faster-whisper 是 Whisper 的高效实现（基于 CTranslate2 推理引擎），相比原版 Whisper 速度更快、显存占用更低。在 8GB 显存的约束下，这个效率差异直接决定了能不能跑。
 

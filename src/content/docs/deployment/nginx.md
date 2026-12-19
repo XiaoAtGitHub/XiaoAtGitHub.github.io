@@ -25,7 +25,7 @@ description: BiliNote 网关容器的端口映射与反向代理角色。
 
 Nginx 容器和前端、后端容器在同一个 Docker 网络里，可以通过**服务名**互相访问，不需要知道对方的具体 IP。这是 Compose 默认网络带来的便利。
 
-而容器要访问**宿主机**上的服务（如 LM Studio）时，情况相反——不能用 `localhost`，要用 `host.docker.internal`。这两个方向的区别是容器网络里最容易混淆的地方，详见 [系统架构](/bilinote/architecture/)。
+而容器要访问**宿主机**上的服务（如 LM Studio）时，情况相反——不能用 `localhost`，要用 `host.docker.internal`。这两个方向的区别是容器网络里最容易混淆的地方，详见 [后端服务与接口](/development/fastapi/)。
 
 ## 排障线索
 

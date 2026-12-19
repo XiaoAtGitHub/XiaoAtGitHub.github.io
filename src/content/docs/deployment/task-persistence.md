@@ -15,7 +15,7 @@ description: 用 AGENTS.md、project-context.md 与 codex-worklog.md 三层文�
 
 ## 三层文件方案
 
-> 最早是两层（AGENTS.md + project-context.md）。实测中发现「当前事实」和「逐轮流水账」混在一个文件里会互相淹没，于是拆出第三层 `codex-worklog.md` 专记日志。以本次实践为基准，现在是三层。详见 [重新走一遍：新旧结论对照](/troubleshooting/retest-audit/)。
+> 分三层而不是两层，是因为「当前事实」和「逐轮流水账」混在一个文件里会互相淹没，所以拆出 `codex-worklog.md` 专记日志：规则、当前事实、历史操作各司其职。
 
 ### AGENTS.md —— 长期规则
 
@@ -28,7 +28,7 @@ description: 用 AGENTS.md、project-context.md 与 codex-worklog.md 三层文�
 ## 当前状态
 - 每次开始任务前先读 project-context.md
 - 每次完成有意义操作后追加变更摘要
-- 记录：做了什么、为什么、遇到什么问题、怎么解决、下一步
+- 记录：做了什么、原因、遇到什么问题、怎么解决、下一步
 ## 禁区
 - 不删除历史记录，只追加或更新
 - 不改密钥字段
@@ -79,4 +79,4 @@ AI 自动读 AGENTS.md（规则）+ project-context.md（当前事实）+ codex-
 - `project-context.md` 只写结论，`codex-worklog.md` 只记流水账——职责分开，别混
 - 历史记录只追加不删除，保证可追溯
 - 密钥字段列入禁区，防止 AI 误改
-- 给 AI 的禁区要具体：实测中曾发生 AI 为读 Cookie 而操作浏览器配置、导致登录态丢失的事故，因此明确禁止「操作浏览器配置文件／读取浏览器 Cookie」。详见 [重新走一遍：新旧结论对照](/troubleshooting/retest-audit/)
+- 给 AI 的禁区要具体：曾发生 AI 为读 Cookie 而操作浏览器配置、导致登录态丢失的事故，因此明确禁止「操作浏览器配置文件／读取浏览器 Cookie」

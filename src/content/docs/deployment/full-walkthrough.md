@@ -57,7 +57,7 @@ WHISPER_MODEL_SIZE=base
 > 源码的 `.env.example` 并不包含 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL`。这背后是 BiliNote 的设计选择——大模型的地址、Key、模型名属于运行时可变的业务配置，它选择放在界面「设置 → AI 模型配置」里填写并落库，而不是写进启动期 `.env`。所以别在这里找模型配置，也别硬塞进去（塞了也不会被读）。`.env` 只负责端口、路径、转写器这类容器级配置。
 
 > 密钥与 Cookie 不要进 Git
-> 界面里填的 API Key、B 站 Cookie 存在应用自己的数据库里，不写进 `.env`。仓库里只提交 `.env.example` 这份模板。真实凭据一旦提交进 Git，历史很难彻底清除，等于长期暴露——别把它们写进任何会被跟踪的文件。
+> 界面里填的 API Key 存在 `backend/bili_note.db` 的 `providers` 表里，B 站 Cookie 存在 `backend/config/downloader.json` 里，都不写进 `.env`。仓库里只提交 `.env.example` 这份模板。真实凭据一旦提交进 Git，历史很难彻底清除，等于长期暴露——别把它们写进任何会被跟踪的文件。
 
 ## 第三步：三容器编排
 

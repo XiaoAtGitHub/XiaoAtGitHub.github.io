@@ -36,10 +36,31 @@ Model     →  <实际模型名>
 
 ## 配置入口：界面与 .env 各管一块
 
-这里要分清两类配置，它们不在同一个地方：
+这个项目里要填的配置分两处，分界线是**这项配置什么时候被用到**。
 
-- **模型配置**（地址 / Key / 模型名）→ 在 BiliNote 界面的「设置 → AI 模型配置」里填写，应用保存后生效。源码的 `.env.example` 并没有 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL` 这些行。
-- **容器级配置**（端口 / 路径 / 转写器）→ 通过 `.env` 文件管理。`docker-compose.yml` 用 `${变量名}` 读取同目录的 `.env` 并注入容器：
+### 界面配置：应用运行时才读，填在网页里
+
+模型的地址、Key、模型名属于应用跑起来之后才会用到的东西。它们在 BiliNote 界面的「设置 → AI 模型配置」里填写，改完立即生效。源码的 `.env.example` 里并没有 `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL` 这些行——模型配置不走 `.env` 这条路，往 `.env` 里塞也不会被读取。
+
+界面配置并不是都堆在一个文件里，按源码实际落盘位置分两类：
+
+- **数据库**（`backend/bili_note.db`，SQLite）：模型供应商的「地址 / Key / 名称 / 类型」存在 `providers` 表；模型名单独存在 `models` 表，通过 `provider_id` 挂在对应供应商下。
+- **JSON 文件**（`backend/config/`）：B 站 Cookie 存在 `downloader.json` 的 `bilibili.cookie`；转写器配置在 `transcriber.json`，全局代理在 `proxy.json`。
+
+这些位置都落在 `backend/` 目录里，而 `docker-compose.yml` 把整个 `backend/` 挂载进容器（`./backend:/app`），所以配置随宿主机文件持久化，删容器、重启都不会丢。
+
+### 容器级配置：容器启动时就要读，写在 .env 里
+
+端口、挂载路径、转写器这几项，决定的是**容器怎么被创建出来**——后端监听哪个端口、对外暴露哪个端口、用哪个转写器、转写模型多大。这些信息在 `docker compose up` 那一刻就必须确定，那时网页界面还没起来，没法在网页里填，只能提前写在一个文件里，这就是项目根目录的 `.env`：
+
+```env
+BACKEND_PORT=8000
+APP_PORT=3015
+TRANSCRIBER_TYPE=fast-whisper
+WHISPER_MODEL_SIZE=base
+```
+
+`docker-compose.yml` 是固定的编排配方，里面用 `${变量名}` 做占位符，启动时到同目录的 `.env` 里找对应的值填进来，再注入容器：
 
 ```yaml
 environment:
@@ -47,11 +68,10 @@ environment:
   - BACKEND_HOST=${BACKEND_HOST}
 ```
 
-理解「什么配置归界面、什么配置归 `.env`」，是读懂这个项目配置结构的关键。
+`${BACKEND_PORT}` 的意思是「去 `.env` 里取 `BACKEND_PORT` 这一行的值」。这样同一份配方，不同机器填不同的 `.env` 就能用不同端口，配方本身不用改。
 
-## 工程要点
+这类配置只在容器创建时读一次，改完 `.env` 必须重启容器（`docker compose down` 再 `up`）才生效。这就是「容器级」的含义：它归容器管，不归应用界面管。
 
-- 分清「开发应用」与「部署/对接应用」，如实描述各自做了什么
-- OpenAI 兼容接口大幅降低了模型切换成本
-- 容器与宿主机通信要用 `host.docker.internal`
-- 容器级配置集中在 `.env`，模型配置走应用界面，两者不要混为一谈
+### 一行判断标准
+
+改完之后要不要重启容器？要重启的就是容器级配置，进 `.env`；保存即生效的就是应用配置，进界面。记住这条，就不会把两类配置放错地方。

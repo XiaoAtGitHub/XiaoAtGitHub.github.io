@@ -33,6 +33,7 @@ export default defineConfig({
           label: 'BiliNote 项目',
           items: [
             { label: '项目概览', link: '/bilinote/' },
+            { label: '业务价值与可迁移经验', link: '/bilinote/enterprise-value/' },
             { label: '功能演示', link: '/bilinote/features/' },
             { label: '系统架构', link: '/bilinote/architecture/' },
             { label: '技术栈', link: '/bilinote/tech-stack/' },

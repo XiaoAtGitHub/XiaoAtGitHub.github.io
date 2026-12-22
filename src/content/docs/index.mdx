@@ -25,8 +25,6 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 链路跑通后，它解决的不止是「看视频」这件事。把输入源从视频平台换成企业内部的提案汇报、评审录屏、会议录音，链路形态没有变：**把长音视频里的信息，转成全员可对齐的同一份结构化文本**。绝大多数企业在汇报和会议记录上低效，症结不在于记得不够快，而在于信息停在每个人的记忆和零散笔记里，没有一份统一、可检索的文本——会后各记各的、口径不一、缺席者靠转述补信息、下次会议重新讨论上次的问题，这些都是对齐成本。
 
-所以本站有两条线：一条是这台 4060 笔记本上的真实工程落地，另一条是这套实践能对应什么企业问题、过程里哪些方法可以直接复用。详见 [业务价值与可迁移经验](/bilinote/enterprise-value/)。
-
 > 这个项目的真实定位
 > BiliNote 是 GitHub 上的开源项目，我的工作不是从零编写它的核心代码，而是**围绕真实硬件约束完成选型、部署、集成、调优与排障**：把开源项目跑通，并设计一套随时自由切换「本地轻量模型 + 云端 API」的混合推理方案。这些内容是本站记录的重点。
 
@@ -44,11 +42,6 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
     title="BiliNote 项目"
     description="项目概览、功能演示、系统架构与技术栈"
     href="/bilinote/"
-  />
-  <LinkCard
-    title="业务价值与可迁移经验"
-    description="从个人需求到企业视角：能解决什么、过程可复用什么"
-    href="/bilinote/enterprise-value/"
   />
   <LinkCard
     title="AI 模型实践"

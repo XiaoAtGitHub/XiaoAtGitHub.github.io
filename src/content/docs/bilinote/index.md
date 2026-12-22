@@ -52,7 +52,6 @@ BiliNote 是一个开源的 AI 视频笔记工具（支持 B 站、YouTube、抖
 
 ## 本栏目文章
 
-- [业务价值与可迁移经验](/bilinote/enterprise-value/) —— 从个人需求延伸到企业视角
 - [功能演示](/bilinote/features/) —— 这条链路实际跑起来是什么样
 - [系统架构](/bilinote/architecture/) —— 各组件如何协作
 - [技术栈](/bilinote/tech-stack/) —— 用了哪些工具及其角色
